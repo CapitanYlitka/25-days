@@ -1,0 +1,786 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>25 дней до рейса</title>
+<style>
+@font-face{font-family:R;src:url(media187.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#282a2b;background:#eef5f4;font:18px Arial}main{max-width:1180px;margin:auto;background:white;position:relative;padding:0 5% 32px;overflow:hidden}header,.stripe{height:36px;background:linear-gradient(55deg,#dff9f6 24%,#00b3a5 24% 43%,#dff9f6 43%);margin:0 -10%;position:relative}header:after,.stripe:after{content:'';position:absolute;right:14%;width:80px;height:40px;background:linear-gradient(90deg,#bbb 52%,#00b3a5 52%);clip-path:polygon(0 10%,42% 10%,42% 0,100% 0,72% 95%,50% 20%,26% 100%)}main:before{content:'';position:absolute;top:0;left:1%;width:4%;height:130px;background:linear-gradient(90deg,#00b3a5 70%,white 70% 80%,#555 80%);clip-path:polygon(0 0,100% 0,100% 70%,0 100%);z-index:2}
+.brand,h1,h2,button,b,summary,.num,footer,.tag{font-family:R,Arial;font-weight:400}.brand{margin:26px 0 0;font-size:16px;text-transform:uppercase}.brand span{color:#ae0506}h1,h2{background:linear-gradient(110deg,#b00000 20%,#e44849 35%,#571515 56%,#b80000 78%);background-clip:text;color:transparent;text-transform:uppercase}h1{font-size:clamp(27px,4.55vw,58px);margin:12px 0 0;line-height:1.04}.hero{position:relative;padding-bottom:24px}.hero p{margin:6px 0;font:clamp(16px,2vw,24px) R}.train{width:39%;position:absolute;right:0;bottom:29px;animation:ride .9s ease-out}@keyframes ride{from{transform:translateX(-22%);opacity:0}}.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:16px R;color:#00534d}.track{height:5px;background:#dff5f2;margin-bottom:20px}.track div{height:100%;background:#00b3a5}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}button{cursor:pointer;text-align:left;border:0;color:#00524c;background:linear-gradient(54deg,transparent 87%,#00b3a5 87%) #e3f8f6;padding:12px 14px;position:relative;font-size:16px}button:hover,button:focus-visible,button.done{background-color:#00524c;color:white}button strong{display:block;font:38px R;margin-bottom:4px}button.done:after{content:'✓';position:absolute;top:10%;right:15%}button:last-child{background-color:#ae0000;color:white}footer{margin-top:24px;font-size:15px;display:flex;align-items:center;justify-content:space-between}em{color:#af0000;font:36px R;letter-spacing:-5px}em i{color:#888;font-style:normal}
+dialog{border:none;padding:0;background:white;width:min(560px,94vw);color:inherit}dialog::backdrop{background:#002c29aa}.face{width:100%;aspect-ratio:1;position:relative;overflow:hidden;padding:0 7%;container-type:inline-size;background:white}.stripe{height:9%}.tag{margin-top:6%;font-size:3.55cqw;color:#00524c;text-transform:uppercase}.num{position:absolute;right:7%;top:11%;font-size:12cqw;color:#00a396}h2{font-size:6.4cqw;line-height:1.08;margin:8% 0 4%}.copy{font:4.65cqw/1.26 Arial}.face .train{width:48%;bottom:5%;left:-6%;animation:none}.face em{position:absolute;right:8%;bottom:4%;font-size:9cqw}.face .sign{position:absolute;bottom:6%;left:45%;font:2.8cqw R}.actions{padding:14px;background:#e3f8f6;display:flex;justify-content:space-between;align-items:center;font-size:15px}.actions button{background:#00524c;color:white;padding:10px}.actions button:last-child{background:none;color:#333;font-size:22px}.actions label{cursor:pointer}section{display:none}
+@media(max-width:850px){.hero .train{position:relative;bottom:auto;margin-top:12px;width:65%}.hero{padding-bottom:10px}button{padding:8px;font-size:13px}.brand{margin-left:4%;font-size:13px}nav{gap:6px}}
+@media(max-width:650px){nav button span{display:none}nav button{text-align:center}button strong{font-size:26px;margin:6px 0}.row,footer{font-size:13px}.actions{padding:6px;font-size:13px}.actions button{font-size:13px}main:before{height:86px}.brand{margin-top:16px}.hero .train{width:85%}}
+@media print{main,dialog{display:none}section{display:block;break-inside:avoid;padding:12px;border-bottom:1px dashed}body{background:white;font-size:12pt}}
+#close{position:absolute;top:0;right:0;background:#00524c;color:white;width:9%;height:auto;aspect-ratio:1;text-align:center;padding:0;font:24px Arial}
+.actions{padding:0;background:#e3f8f6;display:grid;grid-template-columns:37% 63%}
+.actions button#flip,.actions button#finish{padding:18px 0;font:clamp(13px,3.8vw,18px) R;text-align:center;height:100%}
+.actions button#flip{color:#00524c;background:transparent}
+.actions button#finish{color:white;background:#00524c;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%);padding-left:6%;transition:background .2s}
+#finish:after{content:'❯❯';letter-spacing:-3px;margin-left:10px;color:#44e2d0}
+.actions button#finish[aria-pressed=true]{background:#00776e}
+#finish[aria-pressed=true]:after{content:'✓';letter-spacing:0;color:white}
+.actions button#finish:hover{background:#00645c}
+.actions button#flip:hover{background:#cdf2ed}
+.actions button:focus-visible{outline:3px solid #ca2424;outline-offset:-4px}
+.track div{transition:width .35s}
+nav button.done,nav button.done:last-child{background:#00524c;color:white}
+nav button.done:after{content:'';top:0;right:0;width:38px;height:34px;background:#00b3a5;clip-path:polygon(0 0,100% 0,100% 100%)}
+nav button.done:before{content:'';position:absolute;z-index:1;right:5px;top:5px;width:10px;height:5px;border:solid white;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+@media(max-width:650px){nav button.done:after{width:24px;height:23px}nav button.done:before{right:3px;top:3px;width:7px;height:3px;border-width:0 0 2px 2px}}
+#maps{background:white;text-align:center;padding:0 0 12px}#maps button{font:clamp(12px,3.4vw,16px) R;background:white;color:#00665f;border-bottom:3px solid #00b3a5;margin:0 2%;padding:8px 4px}#maps button[aria-pressed=true]{color:#a30000;border-color:#a30000}
+.scheme{container-type:inline-size;aspect-ratio:1;overflow:hidden;background:white}.scheme .stripe{height:7%}.caption{font:3cqw R;color:#00665f;margin:4% 6% 1%}.scheme h2{font-size:5.7cqw;margin:0 6%}.scheme svg{width:80%;display:block;margin:auto}.warn{margin:0 6%;font:bold 3.2cqw/1.2 Arial;color:#9e0808}.face.long .copy{font-size:4.15cqw}.face.long h2{font-size:5.7cqw;margin:7% 0 3%}
+.face:has(ol) h2{font-size:5.5cqw;margin:6% 0 3%}.face:has(ol) .copy{font-size:3.85cqw}.face ol{padding-left:1.55em;margin:.6em 0}.face li{margin:.28em 0}.face li::marker{font-family:R;color:#00665f}.face:has(.ask) h2{font-size:5.15cqw;margin:7% 0 3%}.face:has(.ask) .copy{font:3.85cqw/1.2 Arial}.ivan{float:left;width:39%;margin:0 4% 1% 0;border-radius:4%}.fiction{font-size:2.65cqw;color:#505959;margin:1% 0 2%}.ask{font:3.65cqw R;color:#00665f;margin:3% 0 1%;clear:both}section .ivan{width:80px}.coach svg{width:93%;margin:2% auto}.legend{display:flex;justify-content:space-between;margin:0 5%;font:bold 3.05cqw/1.5 Arial;color:#00524c}.note{margin:3% 6%;font:3.55cqw/1.2 Arial}.face.six:has(ol) .copy{font-size:3.55cqw}.face.six li{margin:.16em 0}.face:has(.kit) h2{margin:6% 0 2%;font-size:5.6cqw}.face:has(.kit) .copy{font:3.7cqw/1.16 Arial}.kit{width:49%;display:block;margin:1% auto}.examples{font:bold 2.98cqw/1.2 Arial;color:#00665f;text-align:center}section .kit{width:120px}.face.eighth h2{font-size:4.7cqw;margin:6% 0 2%}.face.eighth .copy{font-size:3.75cqw}.face.testing{aspect-ratio:auto;min-height:0;padding-bottom:5%}.testing .stripe{height:28px}.testing .train,.testing .sign,.testing em,.testing .tag,.testing .num{display:none}.face.testing .copy{font:clamp(15px,3.8cqw,20px)/1.25 Arial}.testing h3{margin:12px 0;font-size:1.04em}.testing button{display:block;width:100%;margin:7px 0;padding:11px;background:#def6f3;font:inherit}.testing button.right{background:#087550;color:white}.testing button.wrong{background:#b91b26;color:white}.testing button.forward{background:#00524c;color:white;text-align:center;margin-top:14px}.qnum{color:#00665f;font-weight:bold}.testing [role=status]{margin-top:12px}.plate{background:#00524c;color:white;font:clamp(17px,4cqw,22px) R;text-align:center;padding:12px;margin:10px 0;border:4px solid #bee8e5;letter-spacing:1px}.testing .copy button:not(.right):not(.wrong):not(.forward){color:#00524c;opacity:1}.face:has(.num):has(.copy>b:first-child) .copy{font-size:3.85cqw}.scene{position:relative;cursor:crosshair;margin-top:8px}.scene img{display:block;width:100%;aspect-ratio:3/2}.testing .copy button.reveal{text-align:center}.msg{padding:10px 14px;margin:12px 9% 12px 0;background:#f0f3f4;border-radius:0 16px 16px 16px}.msg.mine{margin:12px 0 12px 9%;background:#c9f5ef;border-radius:16px 0 16px 16px}.msg b,.review b,.choices>b{display:block;color:#00544d;font:16px R;margin-bottom:5px}.review p{margin:8px 0;color:#00544d}.choices button{border-radius:8px}.testing .copy:has(.choices){font-size:clamp(15px,3.55cqw,18px)}.track13{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.track13 audio,#own{width:100%;min-width:0;height:40px}.testing .track13 button{font:15px Arial;padding:12px 8px;width:auto}.testing #discard[hidden]{display:none}#mic,#feedback{font:16px/1.3 Arial}#own{margin-top:8px}.copy:has(#tracks) p{margin:8px 0;font-size:17px}.face.linen14 h2{font-size:4.7cqw;margin:6% 0 2%}.linen{width:53%;float:left;margin:0 4% 1% 0}.face.linen14 .copy{font:3.85cqw/1.19 Arial}.face.linen14:has(ol) .copy{font-size:3.45cqw}.face.linen14 ol{margin:0;padding-left:1.55em}.face.linen14.testing .copy{font:clamp(15px,3.4cqw,18px)/1.2 Arial}.testing .sort14 button{padding:9px;margin:5px 0}.testing .sort14 button[aria-pressed=true]{background:#00524c!important;color:white!important}.testing .forward:disabled{opacity:.55}section .linen{width:120px}.face.day15 h2{font-size:5.2cqw;margin:6% 0 3%}.face.day15 .copy{font:4cqw/1.2 Arial}.good{text-align:center;color:#00534d;font:3.7cqw R}.hearts{display:flex;justify-content:center;gap:4%;margin:2% 0}.hearts button{background:none;width:17%;padding:1%;line-height:0}.hearts svg{width:100%;fill:white;stroke:#ad0713;stroke-width:2;transition:transform .18s}.hearts [aria-pressed=true] svg{fill:#c31020;transform:scale(1.05)}#finish:disabled{opacity:.55;cursor:default}section .good:after{content:"♡　♡　♡";font:26px Arial;color:#af0011}.face.team16 h2{font-size:4.9cqw;margin:6% 0 3%}.face.team16:not(.testing) .copy{font:4cqw/1.2 Arial}.team16.testing h3{font-size:1.04em}.face.shift h2{font-size:4.9cqw;margin:6% 0 3%}.face.shift:not(.testing) .copy{font:4cqw/1.2 Arial}.handover label{display:flex;align-items:flex-start;gap:8px;background:#e6f8f6;padding:10px;margin:6px 0;cursor:pointer;font:16px/1.25 Arial}.handover input{flex:none;width:20px;height:20px;margin:0;accent-color:#00665f}.handover .mistake{background:#ffebea;border-left:4px solid #b10000}.handover .ok{border-left:4px solid #00705c}.handover b{color:#00524c}.face.minute h2{font-size:5.35cqw;margin:6% 0 3%}.face.minute:not(.testing) .copy{font:4.15cqw/1.2 Arial}.breath{text-align:center;color:#00524c}.meter{font:clamp(15px,3.8cqw,20px) R}.orb{width:min(70cqw,38vh);aspect-ratio:1;margin:20px auto;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;background:#effaf8;border:1px dashed #00a898;border-radius:50%}.orb div{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#00675e 22%,#009587 70%);box-shadow:0 0 0 6px #00b3a51c}.orb b,.orb strong{position:relative;color:white;font:clamp(17px,4cqw,23px) R}.orb strong{font-size:clamp(32px,8cqw,48px)}.pace{font:16px/1.3 Arial}@media(prefers-reduced-motion:reduce){.orb div{transform:none!important}}.greet label{display:block;color:#00524c;font:15px R;margin:7px 0}.greet input,.greet textarea,.greet select{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:7px;border:1px solid #73b5ad;background:white;color:#243634;font:16px Arial;border-radius:4px}.greet canvas{display:block;width:min(100%,310px);margin:14px auto;border:1px solid #cfe7e5}.greet [role=status]{font:15px Arial;text-align:center}.self{font:16px/1.3 Arial}.self p{margin:6px 0 12px}.scales fieldset{margin:0 0 6px;border:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;min-width:0}.scales legend{padding-left:7px;font-weight:bold}.testing .scales button{margin:5px 0;padding:10px 0;text-align:center;border-radius:4px}.testing .scales button[aria-pressed=true]{background:#00524c;color:white!important}.report svg{display:block;width:100%}.report [role=status]{background:#eef9f7;padding:12px}.face.yavka:not(.testing) .copy{font:4.15cqw/1.2 Arial}.plan21{font:16px/1.35 Arial}.plan21 label,.plan21 b{display:block;color:#00524c;font:clamp(14px,3.3cqw,17px) R;min-width:0}.plan21 input,.plan21 select{display:block;min-width:0;width:100%;margin:5px 0 14px;padding:9px 5px;border:1px solid #53aba2;border-radius:4px;background:white;color:#183636;font:16px Arial}.when,.timing{display:grid;grid-template-columns:55fr 45fr;gap:8px}.timing{grid-template-columns:repeat(3,1fr);margin-top:10px}.times{background:#e5f8f6;padding:10px}.times div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;flex-wrap:wrap}.times p{color:#aa0011;margin:6px 0}.help21{font-size:15px}.bag{font:16px/1.3 Arial}.baghead{display:flex;align-items:center;gap:14px;background:white;padding:13px 0;position:sticky;top:0;color:#00524c}.case{position:relative;width:64px;height:44px;border:3px solid #00524c;border-radius:7px}.case:before{content:'';position:absolute;top:-12px;left:15px;width:22px;height:8px;border:3px solid #00524c;border-radius:5px 5px 0 0}.case div{position:absolute;bottom:0;background:#00b3a5;width:100%;height:0;transition:height .45s}.bag h3{color:#00655d}.items div,.bag form,.items label{display:flex;align-items:center;gap:8px}.items label{flex:1;cursor:pointer;padding:9px 0;overflow-wrap:anywhere;min-width:0}.items div{border-bottom:1px solid #ddecea}.items input{flex:none;width:21px;height:21px;accent-color:#00655d}.bag form input{width:60%;padding:10px;font-size:16px;min-width:0}.bag form button.forward,.bag .items button{width:auto;margin:0;padding:10px}.face.r23:not(.testing) .copy{font:4.05cqw/1.23 Arial}.rail23{font:16px/1.3 Arial}.rail23 label,.rail23 a{color:#00524c;font-weight:bold}.rail23 select{display:block;width:100%;padding:10px;font:16px Arial;color:#00524c;border:1px solid #009786;background:white;margin:6px 0}.rail23 input{accent-color:#00524c;width:19px;height:19px;vertical-align:middle}.example23{font-size:15px;margin:12px 0}.rail23 [role=status]{background:#e5f8f6;color:#004e49;position:sticky;top:0;z-index:2;padding:10px;font-weight:bold}.rail23 [role=status]:empty{display:none}.line23{border-left:3px solid #00aa9c;margin:12px 0 12px 8px}.testing .copy .line23>*{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;background:white;margin:0;font:16px Arial;padding:12px 8px 12px 17px;border-bottom:1px solid #d5efee}.line23 strong{white-space:nowrap}.line23>*:before{content:'';position:absolute;left:-9px;top:calc(50% - 7px);width:11px;height:11px;border:2px solid white;border-radius:50%;background:#00887e}.line23>div:before{background:#b10000}.testing .copy .line23>div{color:#ad0000;font-weight:bold}.testing .copy .line23 button[aria-pressed=true]{background:#00524c;color:white!important}.face.end24:not(.testing) .copy{font:4.15cqw/1.26 Arial}.testing .choices button[aria-pressed=true]{background:#00524c;color:white!important}.error24{margin:18px 0;padding:14px;background:#f4faf9}.error24 p{margin:9px 0}.return24{background:#00524c;color:white;width:100%;text-align:center;font-size:16px}.end24 .forward:disabled{opacity:.5}</style>
+<main><header></header><div class=brand><span>Совет молодёжи</span> АО «ФПК»<br>Горьковский филиал</div>
+<div class=hero><h1>25 дней до рейса</h1><p>Адвент-календарь проводника</p>
+<svg class=train viewBox="0 0 500 102" xmlns="http://www.w3.org/2000/svg"><path fill="#00b3a5" d="M0 23h14l30 30-30 30H0l30-30zm26 0h14l30 30-30 30H26l30-30z"/><path fill="#292929" d="M131 92h21a11 11 0 0 1-21 0m24 0h21a11 11 0 0 1-21 0m227 0h21a11 11 0 0 1-21 0m24 0h21a11 11 0 0 1-21 0"/><path fill="#b00000" d="M119 89H99L66 56l47-47h34l-14 15h-16L85 56zM150 0h54l9 9h-54zm62 0h54l9 9h-54zm62 0h54l9 9h-54zm62 0h55l9 9h-55zm74 9h30l60 60-20 20h-21l20-20-45-45h-10zM350 70h71l14 15h-70z"/><path fill="#595959" d="M375 9h32l15 15h-32zM136 85h311l-6 5H140zm183-18 20-20h44l-20 20zm83-7h24l21 21h-45z"/><path stroke="#555" stroke-width="9" stroke-dasharray="23 15" d="M163 21H369M156 55H321M390 42h46"/><path stroke="#cd4444" stroke-width="4" d="M115 37h123m20 0h123M145 71h155"/><path fill="#aaa" d="M301 67l20-20h26l-20 20z"/><path stroke="#bbb" fill="none" stroke-width="5" d="M446 56l11 11-11 11m11-22 11 11-11 11"/></svg></div>
+<div class=row>Выберите день<span id=count></span></div><div class=track><div id=bar></div></div><nav></nav><footer>Горьковский филиал АО «ФПК» <em>❯<i>❯</i></em></footer></main>
+<dialog><div class=face></div><div id="maps" hidden><button onclick="switchMap(0)">План здания</button><button onclick="switchMap(1)">План территории</button></div><div id="plans" hidden><div class="scheme"><div class="stripe"></div><div class="caption">ДЕНЬ 02</div><h2>План здания</h2><svg viewBox="0 0 600 470" role="img" aria-label="План здания"><rect x="42" y="36" width="516" height="362" fill="#dff8f5" stroke="#00665f" stroke-width="4"/><path fill="white" d="M45 169H555V265H333V402H267V265H45Z"/><path d="M42 169H130m56 0H414m56 0H558M42 265H130m56 0H266V398M558 265H470m-56 0H334V398M300 36V169" stroke="#00665f" stroke-width="4" fill="none"/><text x="170" y="111" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Нарядная</text><text x="430" y="111" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Отдел кадров</text><text x="154" y="329" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Учебный класс</text><text x="446" y="316" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Кабинет</text><text x="446" y="343" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">инструктора</text><text x="300" y="225" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Коридор</text><text x="300" y="442" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Вход</text><path d="M300 390V359m-14 14 14-14 14 14" stroke="#b5080b" fill="none" stroke-width="6"/></svg><div class="warn">Демонстрационный вариант. На предприятии пользуйтесь только действующей схемой.</div></div><div class="scheme"><div class="stripe"></div><div class="caption">ДЕНЬ 02</div><h2>План территории</h2><svg viewBox="0 0 600 470" role="img" aria-label="План территории"><text x="300" y="34" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="25">Ранжирный парк</text><text x="69" y="85" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="20">Путь 4</text><path d="M121 78H568" stroke="#a5afae" stroke-width="23" stroke-dasharray="4 12"/><path d="M119 72H570M119 84H570" stroke="#485254" stroke-width="3"/><text x="69" y="135" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="20">Путь 3</text><path d="M121 128H568" stroke="#a5afae" stroke-width="23" stroke-dasharray="4 12"/><path d="M119 122H570M119 134H570" stroke="#485254" stroke-width="3"/><text x="69" y="185" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="20">Путь 2</text><path d="M121 178H568" stroke="#a5afae" stroke-width="23" stroke-dasharray="4 12"/><path d="M119 172H570M119 184H570" stroke="#485254" stroke-width="3"/><text x="69" y="235" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="20">Путь 1</text><path d="M121 228H568" stroke="#a5afae" stroke-width="23" stroke-dasharray="4 12"/><path d="M119 222H570M119 234H570" stroke="#485254" stroke-width="3"/><rect x="40" y="315" width="144" height="72" fill="#dff8f5" stroke="#00665f" stroke-width="4"/><rect x="314" y="315" width="244" height="72" fill="#dff8f5" stroke="#00665f" stroke-width="4"/><text x="112" y="359" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Проходная</text><text x="436" y="359" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Здание депо</text><path d="M112 313V276H436V313M46 433H141" stroke="#00998e" stroke-width="7" stroke-dasharray="13 7" fill="none"/><text x="279" y="440" text-anchor="middle" fill="#004f4b" font-family="Arial" font-weight="bold" font-size="22">Служебный проход</text></svg><div class="warn">Демонстрационный вариант. На предприятии пользуйтесь только действующей схемой.</div></div></div><button id="close" aria-label="Закрыть" onclick="dlg.close()">×</button><div class=actions><button id=flip>Подсказка</button><button id=finish aria-pressed="false"></button></div></dialog>
+<script>
+const cards=`Знакомство с наставником|Познакомься со своим наставником, обменяйтесь контактами. Узнай, как прошёл его первый самостоятельный рейс.|Каждый опытный проводник когда-то был новичком. Спроси у наставника, какой совет он дал бы самому себе в начале профессионального пути.
+Знакомство с предприятием|Вместе с наставником пройди по предприятию. Узнай, где находятся нарядная, кабинет инструктора, отдел кадров и учебный класс.|Изучи схему служебных проходов и расположение и нумерацию путей в ранжирном парке. Попроси наставника показать действующую схему вашего предприятия.
+Не стесняйся спрашивать!|Узнай у наставника ответы на пять вопросов:<ol><li>Где узнать дату и время следующей явки?</li><li>Кому сообщить об опоздании на работу?</li><li>К кому обратиться в случае заболевания?</li><li>Где получить форменную одежду?</li><li>Где ознакомиться с графиком работы?</li></ol>|Сохрани в телефоне необходимые рабочие контакты. Помни, что даже самый опытный проводник когда-то задавал эти вопросы.
+История одного проводника|<img class="ivan" alt="Иван Иваныч" src="media74357.png"><b>Иван Иваныч</b><div class="fiction">Герой и история вымышлены</div>«В первом рейсе пассажирка спросила, сколько стоим в Кирове. Я уже хотел сказать “минут двадцать”, а потом засомневался. А она уже пальто надевает!»<div class="ask">Что бы ты ответил пассажирке?</div>|«Я сказал, что уточню время стоянки. Напарник показал, где его посмотреть в расписании. Вернулся к пассажирке, назвал точное время. А она улыбнулась и говорит: “Спасибо, что не забыли про меня!”»<div class="ask">Совет Ивана Иваныча</div>Если сомневаешься, скажи, что уточнишь. И обязательно вернись с ответом.
+Свои в бригаде|Познакомься с тремя коллегами из своей поездной бригады. Узнай, как давно они работают проводниками и за что любят свою профессию.|Попроси каждого поделиться одной профессиональной хитростью, которой они научились за время работы.
+Знакомство с вагоном|Изучи расположение основных помещений и оборудования пассажирского вагона. Попробуй самостоятельно найти:<ol><li>служебное отделение</li><li>купе отдыха проводников</li><li>рабочий и нерабочий тамбуры</li><li>котельное отделение</li><li>щит управления оборудованием вагона</li><li>средства пожаротушения</li></ol>|Обрати внимание на конструктивные особенности вагонов разных моделей. Попроси наставника рассказать, с какими вагонами тебе предстоит работать чаще всего.
+Аптечка проводника|Вместе с наставником выясни:<ol><li>Где находится аптечка?</li><li>Что входит в её комплектацию?</li><li>Как проверить срок годности её содержимого?</li><li>Что необходимо сделать после использования аптечки?</li><li>Кто отвечает за её пополнение?</li></ol>|Изучи действующий перечень комплектации аптечки. Попробуй по памяти назвать пять предметов и объяснить их назначение.<img class="kit" alt="Примеры предметов из аптечки" src="media3221561.png"><div class="examples">Примеры предметов слева направо<br>Перчатки, бинт, салфетка, лейкопластырь, ножницы.</div>
+Безопасность начинается с тебя|Ответь на пять вопросов по охране труда.<ol><li>Как обходить стоящий состав?</li><li>Когда можно пройти между расцепленными вагонами?</li><li>Как переходить пути?</li><li>Как подняться в вагон и спуститься?</li><li>Какие СИЗ нужны на путях?</li></ol>|Проверь свои ответы по действующей инструкции по охране труда для проводника пассажирского вагона. Уточни у наставника, какие средства индивидуальной защиты нужны для твоей работы.
+Что на щите?|Найди на учебной схеме щита управления оборудованием вагона пять элементов и объясни наставнику их назначение.<ol><li>Переключатель освещения</li><li>СКУДОПП</li><li>СКБиСПП</li><li>Панель УПС</li><li>СКНБ</li></ol>|<b>СКУДОПП</b> — система контроля управления доступом и охраны пассажирского поезда.<br><br><b>СКБиСПП</b> — система контроля безопасности и связи пассажирского поезда.<br><br>Попроси наставника показать обе системы на щите. Ничего переключать не нужно.
+Внимание к деталям|Осмотри пять сцен из пассажирского вагона. В каждой найди одно нарушение и нажми на него. Объясни, чем оно опасно.|Проверь, свободен ли тамбур. Посмотри, что хранится в котельном отделении и закрыты ли дверцы щита на ключ. Обрати внимание на розетку в купе и на кипятильник.
+Слово имеет значение|Пассажир спрашивает о стоянке, просит чай или волнуется из-за пересадки. В каждом из пяти диалогов выбери одну из трёх реплик и посмотри, как отреагирует собеседник.|Покажи, что услышал просьбу. Если нужно время, объясни почему. Вместо «Я не знаю» попробуй сказать «Я уточню и вернусь к вам». И обязательно вернись с ответом.
+Конфликт под контролем|«Сколько можно терпеть?! В вагоне ужасно жарко! Я уже третий раз к вам обращаюсь! Позовите начальника поезда!»<br><br>Выбери ответ и проследи, как меняется настроение пассажира.|Признай, что пассажиру пришлось обращаться несколько раз. Передай его просьбу начальнику поезда. Объясни, как проверишь жалобу на жару и когда вернёшься с ответом.
+Улыбка в голосе|«Добрый день! Рады приветствовать вас в нашем поезде. Желаем вам приятной поездки!»<br><br>Прослушай три варианта. Выбери самый доброжелательный и запиши своё приветствие.|Произнеси приветствие дважды, сначала без улыбки, затем с улыбкой. Сделай паузу после слов «Добрый день!». Прослушай себя. Как изменились темп и интонация?
+Пассажир всегда в центре внимания|<img class="linen" alt="Пассажир показывает пятно на простыне" src="media5073620.png">«Я только что распаковал бельё, а на простыне пятно. Как мне теперь спать?»<br><br>Расставь семь действий проводника по порядку.|<ol id="linenSteps"><li>Выслушать пассажира</li><li>Принести извинения за доставленные неудобства</li><li>Осмотреть постельное бельё</li><li>Заменить комплект постельного белья</li><li>Убедиться, что проблема решена</li><li>Проинформировать начальника поезда</li><li>Составить акт о замене комплекта постельного белья</li></ol>
+Сервис начинается с мелочей|За рейс сделай три добрых дела, которые помогут пассажирам провести время в пути с комфортом. За каждое отметь одно сердечко.<div class="good"></div>|Предложи помощь пожилому пассажиру. Помоги найти нужное место. Предложи семье с детьми настольную игру, если она есть. Спроси, всё ли удобно. Пожелай приятной поездки.<br><br>Иногда пассажир лучше всего помнит человека, который проявил к нему внимание.
+Один вагон — одна команда|К кому обратиться? В каждой из восьми ситуаций выбери, кто поможет решить вопрос.<ol><li>Начальник поезда (ЛНП)</li><li>Поездной электромеханик (ПЭМ)</li><li>Напарник</li><li>Наставник</li></ol>|ЛНП руководит бригадой. ПЭМ проверяет электрооборудование. С напарником согласуй работу в вагоне, а с наставником разбери учебные вопросы.<br><br>О неисправностях сообщай по действующей инструкции.
+Смену сдал — смену принял|Твоя смена заканчивается. Какие сведения понадобятся напарнику? Отметь их в чек-листе.<br><br>Затем расскажи, какого имущества не хватает в вагоне и чем этот вагон отличается от привычного.|«По описи не хватает двух подстаканников. В этом вагоне щит управления другой. Покажу, где находится переключатель освещения».<br><br>Уточни, что уже сделано по поводу недостачи и что ещё нужно проверить.
+Перезагрузка за минуту|Во время перерыва найди спокойное место. Сядь поудобнее и следи за кругом.<br><br>Вдох — 4 секунды, выдох — 6 секунд. Повтори 6 раз в комфортном темпе.|Дыши без усилия. Если почувствуешь дискомфорт, остановись. Помни о полноценном отдыхе. Если самочувствие мешает безопасной работе, сразу сообщи об этом в установленном порядке.
+Спасибо, напарник!|Вспомни коллегу, который помог тебе освоиться, поддержал в трудную минуту или поделился опытом. Сделай для него открытку и поблагодари за конкретный поступок.|Вспомни, что изменилось благодаря коллеге. Например, «Помнишь, как мы перед первым рейсом вместе прошли по вагону? После этого я уже не боялась, что что-нибудь забуду. Спасибо!»
+Мои первые достижения|Вспомни первые 20 дней.<ol><li>Что получается лучше всего?</li><li>Какой страх удалось преодолеть?</li><li>Чему ещё хочется научиться?</li><li>Каким поступком ты гордишься?</li></ol>Оцени шесть навыков по шкале от 1 до 5.|Вспомни себя в первый рабочий день. Что теперь даётся легче? Выбери один навык для практики и обсуди с наставником, как заметить прогресс.
+Успеть на явку|Сверь дату и время явки с официальным графиком. Выбери часовой пояс. Укажи, сколько минут нужно на сборы и дорогу, и добавь запас времени.<br><br>Проверь, когда нужно встать и выйти из дома.|Если явка после полуночи, проверь дату подъёма. Возможно, выйти нужно ещё накануне. Перед рейсом уточни место явки и проверь, нет ли изменений в графике.
+Чемодан проводника|Проверь документы перед рейсом.<ol><li>Паспорт</li><li>Служебное удостоверение</li><li>Необходимые удостоверения, свидетельства и медицинская книжка</li><li>Пропуск</li></ol>Открой чек-лист и отметь, что уже собрано.|Сверь список с перечнем своего подразделения. Проверь сроки действия документов. Положи пропуск так, чтобы его было легко достать. Добавь в чек-лист свои вещи.
+География моего рейса|<b>339Г / 340С</b><br>Нижний Новгород — Новороссийск<br><br>Сравни оба направления. Найди самую долгую стоянку в каждом и посчитай разницу в минутах.|В учебном примере на станции Волгоград-1 поезд 339Г стоит 60 минут, а 340С — 91 минуту. Разница — 31 минута.<br><br>По служебным документам уточни станции снабжения водой и выгрузки мусора.
+Готов ли ты к рейсу?|Проверь себя в итоговой викторине. Выбери один ответ на каждый из 15 вопросов. В конце ты увидишь результат и сможешь вернуться к темам, которые стоит повторить.|13–15 баллов — «Уверенный проводник»<br>10–12 — «На верном пути»<br>7–9 — «Набираю скорость»<br>0–6 — «Всё впереди»<br><br>Это учебная игра. Обсуди сложные вопросы с наставником.
+Счастливого пути!|Вспомни, что в первый день казалось сложным, а теперь получается. Поделись с наставником одним достижением и выбери, чему хочешь научиться в следующем рейсе.|Отметь выполненные задания дней 1–23 и пройди итоговую викторину. Введи имя и фамилию и скачай именной сертификат. До завершения доступен образец.`.split('\n').map(s=>s.split('|'))
+const nav=document.querySelector('nav'),box=document.querySelector('article'),done=new Set()
+try{JSON.parse(localStorage.rail25||'[]').forEach(i=>done.add(i))}catch{}
+cards.forEach(([t,q,a],i)=>{let b=document.createElement('button');nav.append(b);b.title=t;b.onclick=()=>show(i);document.body.insertAdjacentHTML('beforeend','<section><b>День '+(i+1)+'. '+t+'</b><p>'+q+'</p>'+a+'</section>')})
+const dlg=document.querySelector('dialog'),face=document.querySelector('.face'),check=document.querySelector('#finish'),flip=document.querySelector('#flip')
+let day=0
+function refresh(){[...nav.children].forEach((b,j)=>{b.classList.toggle('done',done.has(j));b.setAttribute('aria-label','День '+(j+1)+'. '+cards[j][0]+(done.has(j)?'. Выполнено':''))});document.querySelector('#count').textContent='Выполнено '+done.size+' из 25';document.querySelector('#bar').style.width=done.size*4+'%'}
+const maps=document.querySelector('#maps'),plans=document.querySelector('#plans')
+const depotPlans=plans.innerHTML,coachPlans=`<div class="scheme coach"><div class="stripe"></div><div class="caption">ДЕНЬ 06　 /　 ДЕМОНСТРАЦИОННЫЙ ВАРИАНТ</div><h2>Купейный вагон</h2><svg viewBox="0 0 600 142"><rect x="10" y="12" width="580" height="118" rx="14" fill="#eef9f8" stroke="#00524c" stroke-width="3"/><rect x="12" y="14" width="38" height="114" rx="5" fill="#00645d" stroke="white"/><text x="31.0" y="77.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">1</text><rect x="50" y="14" width="40" height="76" rx="5" fill="#00645d" stroke="white"/><text x="70.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">2</text><rect x="90" y="14" width="42" height="76" rx="5" fill="#00645d" stroke="white"/><text x="111.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">3</text><rect x="132" y="14" width="44" height="76" rx="5" fill="#00645d" stroke="white"/><text x="154.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">4</text><rect x="556" y="14" width="32" height="114" rx="5" fill="#00645d" stroke="white"/><text x="572.0" y="77.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">5</text><path fill="none" stroke="#008679" stroke-width="2" d="M176 14v62h40M216 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M184 19v49M208 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M216 14v62h40M256 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M224 19v49M248 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M256 14v62h40M296 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M264 19v49M288 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M296 14v62h40M336 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M304 19v49M328 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M336 14v62h40M376 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M344 19v49M368 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M376 14v62h40M416 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M384 19v49M408 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M416 14v62h40M456 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M424 19v49M448 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M456 14v62h40M496 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M464 19v49M488 19v49"/><path fill="none" stroke="#008679" stroke-width="2" d="M496 14v62h40M536 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M504 19v49M528 19v49"/><text x="350" y="100" text-anchor="middle" font-family="Arial" font-size="19" fill="#00524c">Проход</text></svg><div class="legend"><div>1. Рабочий тамбур<br>2. Котельное отделение<br>3. Служебное отделение</div><div>4. Купе отдыха проводников<br>5. Нерабочий тамбур</div></div><div class="note">В каждом пассажирском купе четыре места. Двери отделяют купе от коридора.</div><div class="warn">Расположение оборудования сверь с наставником по схеме своей модели вагона.</div></div><div class="scheme coach"><div class="stripe"></div><div class="caption">ДЕНЬ 06　 /　 ДЕМОНСТРАЦИОННЫЙ ВАРИАНТ</div><h2>Плацкартный вагон</h2><svg viewBox="0 0 600 142"><rect x="10" y="12" width="580" height="118" rx="14" fill="#eef9f8" stroke="#00524c" stroke-width="3"/><rect x="12" y="14" width="38" height="114" rx="5" fill="#00645d" stroke="white"/><text x="31.0" y="77.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">1</text><rect x="50" y="14" width="40" height="76" rx="5" fill="#00645d" stroke="white"/><text x="70.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">2</text><rect x="90" y="14" width="42" height="76" rx="5" fill="#00645d" stroke="white"/><text x="111.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">3</text><rect x="132" y="14" width="44" height="76" rx="5" fill="#00645d" stroke="white"/><text x="154.0" y="58.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">4</text><rect x="556" y="14" width="32" height="114" rx="5" fill="#00645d" stroke="white"/><text x="572.0" y="77.0" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="21">5</text><path fill="none" stroke="#008679" stroke-width="2" d="M176 14v62h6M216 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M184 19v49M208 19v49"/><rect x="178" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M216 14v62h6M256 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M224 19v49M248 19v49"/><rect x="218" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M256 14v62h6M296 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M264 19v49M288 19v49"/><rect x="258" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M296 14v62h6M336 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M304 19v49M328 19v49"/><rect x="298" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M336 14v62h6M376 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M344 19v49M368 19v49"/><rect x="338" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M376 14v62h6M416 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M384 19v49M408 19v49"/><rect x="378" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M416 14v62h6M456 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M424 19v49M448 19v49"/><rect x="418" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M456 14v62h6M496 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M464 19v49M488 19v49"/><rect x="458" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><path fill="none" stroke="#008679" stroke-width="2" d="M496 14v62h6M536 14v62"/><path stroke="#00b6a6" stroke-width="10" d="M504 19v49M528 19v49"/><rect x="498" y="110" width="36" height="14" rx="3" fill="#00b6a6"/><text x="350" y="100" text-anchor="middle" font-family="Arial" font-size="19" fill="#00524c">Проход</text></svg><div class="legend"><div>1. Рабочий тамбур<br>2. Котельное отделение<br>3. Служебное отделение</div><div>4. Купе отдыха проводников<br>5. Нерабочий тамбур</div></div><div class="note">В открытых секциях по четыре места. Вдоль прохода расположены боковые места.</div><div class="warn">Расположение оборудования сверь с наставником по схеме своей модели вагона.</div></div>`;function switchMap(n){
+ const active=n>=0&&(plans.hidden||plans.children[n].hidden)
+ face.hidden=active;plans.hidden=!active
+ Array.from(plans.children).forEach((el,j)=>{el.hidden=n!==j;maps.children[j].setAttribute('aria-pressed',String(active&&n===j))})
+ if(dlg.open)dlg.scrollTop=0
+}
+const safety=[
+['На каком минимальном расстоянии от автосцепки крайнего вагона обходят стоящий состав?',['3 м','5 м','2 м'],1,'При обходе от крайней автосцепки отступают не менее 5 м.'],
+['Какое минимальное расстояние между автосцепками нужно для прохода между расцепленными вагонами?',['10 м','5 м','8 м'],0,'Нужно не менее 10 м. Идут посередине разрыва, убедившись, что вагоны не движутся.'],
+['Как безопасно перейти путь в установленном месте?',['По диагонали','Наступая на рельс','Под прямым углом, осмотревшись'],2,'Проверь оба направления. Убедись, что подвижной состав не приближается. Не наступай на рельсы.'],
+['Как подняться в вагон и спуститься после полной остановки?',['Спиной к вагону','Лицом к вагону, держась за поручни','Боком, без опоры'],1,'Проверь состояние подножек и поручней. При подъёме и спуске сохраняй три точки опоры.'],
+['Какое средство защиты помогает машинисту заметить работника на путях?',['Сигнальный жилет со световозвращающими полосами','Форменная фуражка','Рабочие перчатки'],0,'Жилет повышает видимость. Полный перечень СИЗ для своей работы уточни по действующей инструкции.']
+]
+const panelQuiz=[
+['Какой элемент позволяет выбрать режим освещения?',['Панель УПС','СКНБ','Переключатель освещения'],2,'Найди обозначения режимов рядом с переключателем. Обсуди их с наставником.'],
+['Какая система отвечает за управление доступом и охрану пассажирского поезда?',['СКУДОПП','СКБиСПП','СКНБ'],0,'СКУДОПП — система контроля управления доступом и охраны пассажирского поезда.'],
+['Какая система объединяет контроль безопасности и связь в пассажирском поезде?',['СКУДОПП','СКБиСПП','СКНБ'],1,'СКБиСПП — система контроля безопасности и связи пассажирского поезда.'],
+['На какой панели отображаются сигналы установки пожарной сигнализации?',['СКНБ','Панель УПС','Переключатель освещения'],1,'УПС означает «установка пожарной сигнализации». Уточни, как на вашей модели обозначены зоны контроля.'],
+['Какая маркировка относится к контролю нагрева букс?',['СКНБ','Панель УПС','СКУДОПП'],0,'СКНБ означает «система контроля нагрева букс». Найди её индикатор на учебной схеме.']
+]
+function runSafety(){
+ const panel=day===8
+ const symbols=['☀　◉　☾','Доступ и охрана','Безопасность и связь','Пожарная сигнализация','Нагрев букс']
+
+ let n=0,score=0,locked=false
+ const box=face.querySelector('.copy')
+ const draw=()=>{
+ locked=false
+ if(n===5){
+ box.innerHTML='<h3>С первой попытки верно '+score+' из 5</h3>Обсуди сложные вопросы с наставником. '+(panel?'Найди пять элементов на схеме своего вагона.':'Сверь ответы с действующей инструкцией по охране труда.')+'<button class="forward">Пройти ещё раз</button>'
+ box.querySelector('button').onclick=runSafety;return}
+ const [q,options,key,why]=(panel?panelQuiz:safety)[n]
+ box.innerHTML='<div class="qnum">Демонстрационный тест • '+(n+1)+' из 5</div>'+(panel?'<div class=plate>'+symbols[n]+'</div>':'')+'<h3>'+q+'</h3>'+options.map(v=>'<button>'+v+'</button>').join('')+'<div role="status"></div>'
+ const buttons=[...box.querySelectorAll('button')]
+ buttons.forEach((b,j)=>b.onclick=()=>{
+ if(locked)return
+ locked=true
+ if(j===key)score++
+ else b.className='wrong'
+ buttons[key].className='right'
+ buttons.forEach(x=>x.disabled=true)
+ box.querySelector('[role=status]').textContent=(j===key?'Верно. ':'Ошибка. ')+why
+ const next=document.createElement('button');next.className='forward';next.textContent=n===4?'Результат':'Дальше';next.onclick=()=>{n++;draw()};box.append(next)
+ })
+ }
+ draw()
+}
+
+const pictures=["media7764865.png", "media11143183.png", "media15082201.png", "media18672447.png", "media23227621.png"];
+function hunt(){
+const box=face.querySelector('.copy')
+const scenes=[
+['Тамбур','Чемоданы и коробка загромождают тамбур. Багаж перекрывает проход к выходу.',[26,39,48,59]],
+['Котельное отделение','Сумка и коробка в котельном отделении мешают доступу к оборудованию и создают опасность возгорания.',[36,56,47,38]],
+['Щит управления оборудованием вагона','Дверцы щита управления оборудованием вагона не закрыты на ключ. Видна щель между дверцами.',[39,39,23,45],[51,19,7,79]],
+['Купе','К розетке подключён электрический удлинитель. Через него можно перегрузить розетку.',[25,46,36,29],[57,57,26,15],[81,26,10,37]],
+['Кипятильник','На кипятильнике (титане) сушат рубашку. Ткань соприкасается с горячей поверхностью.',[25,1,37,56]]]
+let n=0,score=0
+function draw(){
+ dlg.scrollTop=0
+ if(n===5){box.innerHTML='<h3>Найдено 5 из 5</h3>С первой попытки — '+score+' из 5.<button class="forward">Сыграть ещё раз</button>';box.querySelector('button').onclick=hunt;return}
+ const [name,why,...spots]=scenes[n]
+ box.innerHTML='<div class="qnum">'+(n+1)+' из 5. '+name+'</div><div class="scene"><img draggable="false" alt="'+name+'" src="'+pictures[n]+'"></div><div role="status">Нажми на нарушение в кадре.</div><button class="reveal">Показать ответ</button>'
+ const scene=box.querySelector('.scene'),msg=box.querySelector('[role=status]'),btn=box.querySelector('button')
+ let first=true
+ function solve(auto){
+ scene.onclick=null
+ if(first&&!auto)score++
+ const [x,y,w,h]=spots[0]
+ scene.insertAdjacentHTML('beforeend','<div style="position:absolute;left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;border:4px solid #00f1ba;box-shadow:0 0 0 2px #004a40;border-radius:12px"></div>')
+ msg.textContent=(auto?'Разбор. ':'Верно! ')+why
+ btn.className='forward';btn.textContent=n===4?'Результат':'Следующая сцена';btn.onclick=()=>{n++;draw()}
+ }
+ btn.onclick=()=>solve(true)
+ scene.onclick=e=>{const r=scene.getBoundingClientRect(),a=100*(e.clientX-r.left)/r.width,b=100*(e.clientY-r.top)/r.height
+ if(spots.some(([x,y,w,h])=>a>=x&&a<=x+w&&b>=y&&b<=y+h))solve(false)
+ else{first=false;msg.textContent='Посмотри внимательнее и попробуй ещё раз.'}}
+}
+draw()
+}
+function conversations(){
+ const rounds=[
+ ['Сколько минут мы стоим в Кирове? Я хочу выйти на платформу.',[
+ ['Я не знаю.','А у кого можно узнать?','Пассажиру всё ещё нужно искать ответ. Предложи проверить расписание.'],
+ ['Позвольте, я уточню время стоянки и вернусь к вам.','Спасибо, тогда подожду вас.','Пассажир знает, что получит точный ответ. Не забудь вернуться.'],
+ ['По-моему, минут десять.','А если меньше?','Примерное время может ввести в заблуждение. Сначала сверься с расписанием.']],1],
+ ['Можно мне ещё один стакан чая?',[
+ ['Подождите.','А долго ждать?','Короткую команду легко принять за раздражение. Объясни, когда сможешь помочь.'],
+ ['Вы же видите, я занят.','Я просто спросила…','Эта фраза звучит как упрёк за обычную просьбу.'],
+ ['Конечно. Пожалуйста, подождите немного, я закончу принимать заказ и подойду.','Хорошо, спасибо!','Ты подтвердил, что услышал просьбу, и объяснил причину ожидания.']],2],
+ ['Я оставил зонт в зале ожидания. Куда обратиться?',[
+ ['Давайте уточним, как связаться с бюро находок вокзала.','Спасибо! Я помню, где сидел.','Ты предложил конкретный следующий шаг и не обещал, что зонт найдётся.'],
+ ['Это не мои обязанности.','Понимаю, но куда мне звонить?','Ты обозначил границу своих обязанностей, но вопрос остался без ответа.'],
+ ['Посмотрите в интернете.','У меня сейчас нет связи.','Подскажи, какую службу искать, и предложи помощь.']],0],
+ ['Простите, я снова забыла, как пройти в вагон-ресторан.',[
+ ['Я же вам уже говорил.','Извините, что отвлекла.','После упрёка пассажирке будет неловко переспросить.'],
+ ['Конечно, давайте я ещё раз покажу направление.','Спасибо, так мне будет проще.','Ты спокойно предложил другой способ объяснить дорогу.'],
+ ['Вам туда же, куда я показывал.','А в какую сторону?','Без понятного ориентира пассажирка снова растеряется.']],1],
+ ['Мы опаздываем! Я же пропущу пересадку!',[
+ ['Успокойтесь!','Как тут успокоиться?','Приказ может усилить раздражение. Покажи, что понимаешь причину волнения.'],
+ ['Вы точно успеете.','Вы уверены?','Не обещай того, что пока не можешь подтвердить.'],
+ ['Понимаю, вы переживаете. Давайте уточним время прибытия. Когда у вас следующий поезд?','В 18:20. Сейчас покажу билет.','Ты признал тревогу пассажира и задал вопрос, который помогает разобраться.']],2]]
+ let n=0,score=0
+ const box=face.querySelector('.copy')
+ function draw(){
+ dlg.scrollTop=0
+ if(n===5){box.innerHTML='<h3>Удачных ответов — '+score+' из 5</h3>Вспомни один разговор и попробуй ответить своими словами.<button class="forward">Пройти ещё раз</button>';box.querySelector('button').onclick=conversations;return}
+ const [q,options,key]=rounds[n]
+ box.innerHTML='<div class="qnum">Диалог '+(n+1)+' из 5</div><div class="msg"><b>Пассажир</b>'+q+'</div><div class="choices" aria-live="polite"><b>Как ответишь?</b></div>'
+ const choices=box.lastChild
+ options.forEach(([answer,reaction,note],j)=>{
+ const b=document.createElement('button');b.textContent=answer;choices.append(b)
+ b.onclick=()=>{
+ const ok=j===key;if(ok)score++
+ choices.innerHTML='<div class="msg mine"><b>Проводник</b>'+answer+'</div><div class="msg"><b>Пассажир</b>'+reaction+'</div><div class="review"><b style="color:'+(ok?'#00665f':'#a80000')+'">'+(ok?'Удачный ответ':'Можно ответить иначе')+'</b>'+note+(ok?'':'<p>Попробуй так<br>«'+options[key][0]+'»</p>')+'</div><button class="forward">'+(n===4?'Результат':'Следующий диалог')+'</button>'
+ choices.lastChild.onclick=()=>{n++;draw()};choices.lastChild.focus({preventScroll:true})
+ }
+ })
+ }
+ draw()
+}
+function conflict(){
+ const box=face.querySelector('.copy')
+ const stages=[
+ [0,'Сколько можно терпеть?! В вагоне ужасно жарко! Я уже третий раз к вам обращаюсь! Позовите начальника поезда!',[
+ ['Другие пассажиры не жалуются.',1],
+ ['Извините, что вам пришлось обращаться трижды. Я передам вашу просьбу начальнику поезда и проверю температуру.',2],
+ ['Через пять минут точно станет прохладнее.',3]]],
+ [0,'Я говорю про своё купе! Почему вы меня не слышите?',[
+ ['Простите, я зря сравнивал. Передам вашу просьбу начальнику поезда. В каком вы купе?',4],
+ ['Давайте сначала успокоимся.',5]]],
+ [2,'Я в третьем купе. А когда вы скажете, что удалось выяснить?',[
+ ['Как только проверю температуру и свяжусь с начальником поезда, зайду к вам.',6],
+ ['Если ничего не изменится, подойдите ещё раз.',5]]],
+ [1,'А откуда вы знаете, что через пять минут? И что с начальником поезда?',[
+ ['Давайте просто подождём.',5],
+ ['Простите, я поторопился назвать срок. Свяжусь с начальником поезда и проверю температуру. Где ваше место?',4]]],
+ [2,'В третьем купе. Мне снова придётся вас искать?',[
+ ['Нет, я сам зайду к вам после проверки температуры и разговора с начальником поезда.',7],
+ ['Если не вернусь, напомните мне.',8]]],
+ [0,'Я уже три раза подходил. Хочу поговорить с начальником поезда сейчас.',[
+ ['Хорошо, я передам вашу просьбу начальнику поезда и проверю температуру. Затем вернусь к вам.',7],
+ ['Я же попросил подождать.',9]]],
+ [3,'Спасибо. Буду ждать вас в третьем купе.','Ты признал неудобство и договорился о следующем шаге. Теперь передай просьбу, проверь температуру по инструкции и вернись к пассажиру.'],
+ [2,'Хорошо. Пожалуйста, не забудьте про меня.','Удалось вернуться к разговору. Выполни обещанное и сообщи пассажиру, что удалось выяснить, даже если вопрос ещё решается.'],
+ [1,'А почему я опять должен за вами ходить?','Ты переложил на пассажира задачу напомнить о себе. Предложи вернуться к нему самостоятельно и выполни договорённость.'],
+ [0,'Вы опять меня не слышите!','Просьба осталась без ответа. Признай, что человек уже обращался за помощью. Передай просьбу начальнику поезда и сообщи, как проверишь жалобу на жару.']]
+ function draw(id,prev=''){
+ const [m,q,options]=stages[id],end=typeof options==='string'
+ box.innerHTML='<div class="qnum" role="status"><span style="color:'+['#c51a22','#df6900','#d3a400','#008451'][m]+'">● </span>'+['Раздражение','Недовольство','Готовность к диалогу','Взаимопонимание'][m]+'</div>'+(prev?'<div class="msg mine"><b>Проводник</b>'+prev+'</div>':'')+'<div class="msg"><b>Пассажир</b>'+q+'</div><div class="choices"><b>'+(end?'Разбор':'Как ответишь?')+'</b></div>'
+ const area=box.lastChild
+ if(end)area.append(options)
+ for(const [label,next] of end?[['Попробовать ещё раз',0]]:options){
+ const btn=document.createElement('button');btn.textContent=label
+ if(end)btn.className='forward'
+ btn.onclick=()=>draw(next,end?'':label);area.append(btn)}
+ dlg.scrollTop=0
+ }
+ draw(0)
+}
+const voices=["media26919657.mp3", "media27000828.mp3", "media27112927.mp3"];
+let releaseVoice=()=>{}
+dlg.addEventListener('close',()=>releaseVoice())
+function voiceDay(){
+ const box=face.querySelector('.copy')
+ box.innerHTML='<div class="qnum">Какой вариант звучит приветливее?</div><p>«Добрый день! Рады приветствовать вас в нашем поезде. Желаем вам приятной поездки!»</p><div id="tracks"></div><div role="status" id="feedback"></div><button class="forward" id="record">Записать свой голос</button><div id="mic" role="status">До 20 секунд. Запись останется на устройстве до выхода из упражнения.</div><audio controls hidden id="own"></audio><button id="discard" hidden>Удалить запись</button>'
+ const get=id=>box.querySelector('#'+id),rec=get('record'),mic=get('mic'),own=get('own'),del=get('discard')
+ let stream,recorder,url,timer,dead=false
+ const stopAudio=()=>box.querySelectorAll('audio').forEach(a=>a.pause())
+ const remove=()=>{own.pause();own.removeAttribute('src');own.hidden=del.hidden=true;if(url)URL.revokeObjectURL(url);url=null}
+ const stop=()=>{clearTimeout(timer);if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(k=>k.stop())}
+ releaseVoice=()=>{dead=true;stop();stopAudio();remove();releaseVoice=()=>{}}
+ voices.forEach((v,i)=>{
+ const row=document.createElement('div')
+ row.className='track13'
+ row.innerHTML='<audio controls aria-label="Вариант '+(i+1)+'" src="'+v+'"></audio><button>Выбрать '+(i+1)+'</button>'
+ get('tracks').append(row)
+ row.lastChild.onclick=()=>{
+ box.querySelectorAll('.track13 button').forEach(b=>b.className='')
+ row.lastChild.className=i===2?'right':'wrong'
+ get('feedback').textContent=['Фраза звучит отрывисто. Спешку легко принять за раздражение. Попробуй сделать паузу после приветствия.','Голос почти не меняется. Из-за этого приветствие может звучать равнодушно. Выдели голосом слова «рады» и «приятной».','Удачный выбор! Паузы и живая интонация делают приветствие теплее. Попробуй повторить его с улыбкой.'][i]
+ }
+ })
+ box.querySelectorAll('audio').forEach(a=>a.onplay=()=>{box.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()});if(recorder?.state==='recording')a.pause()})
+ del.onclick=()=>{remove();mic.textContent='Запись удалена.';rec.textContent='Записать свой голос'}
+ rec.onclick=async()=>{
+ if(recorder?.state==='recording'){stop();return}
+ stopAudio();rec.disabled=true
+ try{
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error()
+ mic.textContent='Разреши доступ к микрофону в браузере.'
+ stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(dead){stop();return}
+ stopAudio();recorder=new MediaRecorder(stream)
+ const parts=[]
+ recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+ recorder.onstop=()=>{
+ clearTimeout(timer);stream.getTracks().forEach(k=>k.stop())
+ if(dead)return
+ rec.textContent='Записать ещё раз'
+ if(!parts.length){mic.textContent='Запись не получилась. Попробуй ещё раз.';return}
+ remove();url=URL.createObjectURL(new Blob(parts,{type:parts[0].type}));own.src=url;own.hidden=del.hidden=false
+ mic.textContent='Прослушай себя. Хватило ли времени на паузу после приветствия?'
+ }
+ recorder.start();rec.textContent='Остановить запись';mic.textContent='Идёт запись. Произнеси приветствие.';timer=setTimeout(stop,20000)
+ }catch(e){stop();mic.textContent='Микрофон недоступен. Проверь разрешения браузера или повтори фразу вслух без записи.'}
+ finally{rec.disabled=false}
+ }
+}
+function linenGame(){
+ const box=face.querySelector('.copy')
+ const steps=Array.from(document.querySelectorAll('#linenSteps li'),el=>el.textContent)
+ let picked=[],choices=steps.map((_,i)=>i)
+ do{choices.sort(()=>Math.random()-.5)}while(choices.every((v,i)=>i===v))
+ function render(msg='Нажимай на действия по порядку. Повторное нажатие отменяет выбор.'){
+ box.innerHTML='<div class="qnum" role="status">'+msg+'</div><div class="sort14"></div>'
+ const list=box.lastChild
+ for(const i of [...picked,...choices.filter(k=>!picked.includes(k))]){
+ const b=document.createElement('button'),pos=picked.indexOf(i)
+ b.textContent=(pos<0?'＋ ':pos+1+'. ')+steps[i]
+ b.dataset.item=i
+ b.setAttribute('aria-pressed',String(pos>=0))
+ b.onclick=()=>{if(pos<0)picked.push(i);else picked.splice(pos,1);render()}
+ list.append(b)}
+ const check=document.createElement('button');check.className='forward';check.textContent='Проверить ('+picked.length+' из 7)'; check.disabled=picked.length!==7;box.append(check)
+ check.onclick=()=>{
+ const err=picked.findIndex((v,i)=>v!==i)
+ if(err<0){
+ box.innerHTML='<div class="qnum">Верно! Все 7 действий на своих местах.</div><ol>'+steps.map(v=>'<li>'+v+'</li>').join('')+'</ol><button class="forward">Повторить</button>'
+ box.lastChild.onclick=linenGame
+ }else{
+ picked=picked.slice(0,err);render('Проверь шаг '+(err+1)+'. '+['Сначала дай пассажиру договорить.','Покажи, что понимаешь неудобство.','Убедись, что с бельём не так.','Пассажиру нужен чистый комплект.','Уточни, всё ли теперь в порядке.','Кому нужно сообщить о замене?'][err])}
+ dlg.scrollTop=0}
+ }
+ render()
+}
+let hearts=done.has(14)?7:0
+try{hearts=Number(localStorage.railHearts??hearts)&7}catch{}
+function drawHearts(){
+ const slot=face.querySelector('.good')
+ slot.innerHTML='<div class="hearts"></div><div role="status"></div>'
+ function paint(){
+ const n=[1,2,4].filter(k=>hearts&k).length
+ slot.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(!!(hearts&(1<<j)))))
+ slot.lastChild.textContent=n===3?'3 из 3. Спасибо за заботу!':'Добрых дел за рейс — '+n+' из 3'
+ check.disabled=n<3&&!done.has(14)
+ }
+ for(let j=0;j<3;j++){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label','Доброе дело '+(j+1))
+ b.innerHTML='<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C12 23 2 17 2 10A7.5 7.5 0 0 1 16 6A7.5 7.5 0 0 1 30 10C30 17 20 23 16 27Z"/></svg>'
+ b.onclick=()=>{hearts^=1<<j
+ if(hearts!==7)done.delete(14)
+ try{localStorage.railHearts=hearts;localStorage.rail25=JSON.stringify([...done])}catch{}
+ refresh();syncButton();paint()}
+ slot.firstChild.append(b)
+ }
+ paint()
+}
+function teamGame(){
+ const roles=['Начальник поезда (ЛНП)','Поездной электромеханик (ПЭМ)','Напарник','Наставник']
+ const tasks=[
+ ['До конца смены несколько минут. В третьем купе ещё ждут ответ о времени прибытия. Кому передашь просьбу при смене?',2,'Напарник принимает смену. Договоритесь, кто сообщит пассажиру ответ.'],
+ ['Пассажиры спорят из-за размещения. Договориться не удалось, и они просят пригласить руководителя бригады. Кого позовёшь?',0,'Начальник поезда руководит бригадой. Кратко расскажи ему, что произошло и что уже удалось выяснить.'],
+ ['Во время занятия ты запутался в обозначениях на учебной схеме. Кто поможет разобрать их по твоему плану адаптации?',3,'Наставник поможет разобраться и проверить знания на следующей встрече.'],
+ ['В купе не работает освещение. О неисправности уже сообщили по установленному порядку. Кто из специалистов бригады проверит электрооборудование?',1,'ПЭМ занимается технической проверкой электрооборудования. При обнаружении неисправности действуй по инструкции своего предприятия.'],
+ ['После рейса хочешь потренироваться отвечать на жалобы. С кем обсудишь свой прогресс по программе наставничества?',3,'Наставник может сыграть пассажира и дать обратную связь.'],
+ ['Во время работы вдвоём нужно договориться, кто разнесёт чай, а кто уточнит заказ у пассажиров. С кем распределишь задачи в вагоне?',2,'Согласуй работу с напарником, чтобы никто из пассажиров не остался без ответа.'],
+ ['Пассажир просит лично обсудить качество обслуживания с руководителем поездной бригады. Кому передашь просьбу?',0,'Передай просьбу начальнику поезда. Сообщи, в каком вагоне и на каком месте ждёт пассажир.'],
+ ['О неисправной розетке уже доложили. Кто из специалистов бригады сможет провести техническую диагностику?',1,'Диагностика электрооборудования относится к работе ПЭМ. Не пытайся ремонтировать розетку самостоятельно.']]
+ const box=face.querySelector('.copy')
+ let queue=tasks.slice(),idx=0,miss=[]
+ function draw(){
+ dlg.scrollTop=0
+ if(idx===queue.length){
+ box.innerHTML='<h3>Верно '+(idx-miss.length)+' из '+idx+'</h3>'+(miss.length?'Можно ещё раз разобрать сложные ситуации.':'Все роли определены верно. Попробуй вслух сформулировать одну просьбу.')+'<button class="forward">'+(miss.length?'Повторить ошибки':'Сыграть ещё раз')+'</button>'
+ box.lastChild.onclick=()=>{queue=miss.length?miss:tasks.slice();miss=[];idx=0;draw()};return}
+ const [q,key,why]=queue[idx]
+ box.innerHTML='<div class="qnum">К кому обратиться?　'+(idx+1)+' из '+queue.length+'</div><h3>'+q+'</h3><div class="choices"></div><div role="status"></div>'
+ const group=box.querySelector('.choices'),status=box.lastChild
+ roles.forEach((role,j)=>{
+ const b=document.createElement('button');b.textContent=role;group.append(b)
+ b.onclick=()=>{
+ for(const item of group.children)item.disabled=true
+ group.children[key].className='right'
+ if(j!==key){b.className='wrong';miss.push(queue[idx])}
+ status.textContent=(j===key?'Верно. ':'Подходит другой ответ. ')+why
+ const next=document.createElement('button');next.className='forward';next.textContent=idx+1===queue.length?'Результат':'Дальше';next.onclick=()=>{idx++;draw()};box.append(next)
+ next.scrollIntoView({block:'nearest'})
+ }})
+ }
+ draw()
+}
+function shiftGame(){
+ const box=face.querySelector('.copy')
+ const rows=[
+ ['По описи не хватает двух подстаканников.',1,'Назови предметы, количество и то, что уже сделано по поводу недостачи.'],
+ ['В прошлом рейсе в другом вагоне было свободно пять мест.',0,'Напарнику нужны актуальные сведения о вашем вагоне.'],
+ ['В этой модели вагона щит управления отличается от привычного. Покажу расположение переключателя освещения.',1,'Покажи особенность этого вагона на месте, без переключений.'],
+ ['На следующей станции выходят четыре пассажира, садятся трое.',1,'Эти сведения помогут подготовиться к остановке.'],
+ ['Мне кажется, я знаю, кто забрал подстаканники.',0,'Сообщи подтверждённые факты о недостаче. Не передавай догадки как факты.'],
+ ['В третьем купе не работает светильник. О неисправности уже сообщили.',1,'Уточни, кому сообщили и что ещё предстоит проверить.'],
+ ['Пассажир с места 12 ждёт уточнения времени прибытия.',1,'Договоритесь, кто вернётся с ответом.'],
+ ['В вагоне сейчас 32 пассажира. Сведения о свободных местах обновлены.',1,'Передай актуальные данные о пассажирах и свободных местах.'],
+ ['На ближайшей остановке нужно выполнить поручение начальника поезда.',1,'Передай содержание поручения и срок исполнения.']]
+ box.innerHTML='<div class="qnum">Что передашь напарнику?</div>Отметь все подходящие сообщения.<div class="handover"></div><div role="status"></div><button class="forward">Проверить</button>'
+ const list=box.querySelector('.handover'),result=box.querySelector('[role=status]'),submit=box.lastChild
+ rows.forEach(([text],i)=>{
+ const l=document.createElement('label')
+ l.innerHTML='<input type="checkbox"><span>'+text+'</span>'
+ list.append(l)
+ })
+ const labels=[...list.children]
+ submit.onclick=()=>{
+ let errors=0
+ labels.forEach((l,i)=>{
+ const [text,yes,why]=rows[i],correct=l.firstChild.checked===Boolean(yes)
+ if(!correct)errors++
+ l.firstChild.disabled=true;l.className=correct?'ok':'mistake'
+ l.lastChild.innerHTML=text+'<br><b>'+(yes?'Передать. ':'Пропустить. ')+'</b>'+why
+ })
+ result.textContent=errors?'Верных решений — '+(rows.length-errors)+' из '+rows.length+'. Исправь выделенные красным пункты.':'Всё верно! Теперь своими словами расскажи напарнику о недостаче и особенностях вагона.'
+ box.prepend(result);dlg.scrollTop=0;submit.textContent=errors?'Исправить ответы':'Пройти ещё раз'
+ submit.onclick=()=>{
+ const saved=labels.map(l=>l.firstChild.checked)
+ shiftGame()
+ if(errors)box.querySelectorAll('input').forEach((el,i)=>el.checked=saved[i])
+ dlg.scrollTop=0
+ }
+ }
+}
+let endBreath=()=>{}
+dlg.addEventListener('close',()=>endBreath())
+function breathe(){
+ const box=face.querySelector('.copy')
+ box.innerHTML='<div class="breath"><div class="meter"></div><div class="orb"><div></div><b role="status"></b><strong></strong></div><div class="pace">Дыши без усилия. Если некомфортно, остановись и вернись к обычному дыханию.</div><button class="forward">Пауза</button></div>'
+ const meter=box.querySelector('.meter'),orb=box.querySelector('.orb div'),phase=box.querySelector('b'),num=box.querySelector('strong'),btn=box.querySelector('button')
+ let elapsed=0,start=performance.now(),playing=true,frame
+ function tick(){
+ const t=Math.min(60000,playing?performance.now()-start:elapsed),cycle=t%10000,inward=cycle<4000,finished=t>=60000
+ const f=inward?cycle/4000:(10000-cycle)/6000
+ orb.style.transform='scale('+(0.56+0.44*(1-Math.cos(Math.PI*f))/2)+')'
+ const label=finished?'Готово':!playing?'Пауза':inward?'Вдох':'Выдох'
+ if(phase.textContent!==label)phase.textContent=label
+ num.textContent=finished?'✓':Math.ceil(((inward?4000:10000)-cycle)/1000)
+ meter.textContent=finished?'6 циклов завершены за минуту':'Цикл '+(1+Math.floor(t/10000))+' из 6　Осталось '+Math.ceil((60000-t)/1000)+' с'
+ if(finished){playing=false;elapsed=60000;btn.textContent='Повторить';box.querySelector('.pace').textContent='Вернись к обычному дыханию. Как ты себя чувствуешь?';return}
+ if(playing)frame=requestAnimationFrame(tick)
+ }
+ function pause(){if(!playing)return;elapsed=performance.now()-start;playing=false;cancelAnimationFrame(frame);btn.textContent='Продолжить';tick()}
+ function hide(){if(document.hidden)pause()}
+ document.addEventListener('visibilitychange',hide)
+ endBreath=()=>{playing=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',hide);endBreath=()=>{}}
+ btn.onclick=()=>{if(playing)return pause();if(elapsed>=60000){endBreath();return breathe()}playing=true;start=performance.now()-elapsed;btn.textContent='Пауза';tick()}
+ tick()
+}
+function thanks(){
+ const box=face.querySelector('.copy')
+ const phrases=['В первом рейсе я боялся переспросить. Спасибо за терпение и за то, что рядом с тобой можно задавать любые вопросы.','Спасибо за помощь в сложной смене. Ты вовремя подхватил мои дела, и мы всё успели.','Спасибо за советы и поддержку. Теперь перед рейсом я волнуюсь гораздо меньше.','']
+ box.innerHTML='<div class="greet"><label>Кому<input maxlength="42" placeholder="Имя коллеги"></label><label>Повод<select><option>Первый рейс</option><option>Помощь в смене</option><option selected>Поддержка</option><option>Свой текст</option></select></label><label>Текст благодарности<textarea maxlength="240" rows="3"></textarea></label><label>Подпись<input maxlength="42" placeholder="Твоё имя"></label><canvas width="1080" height="1080" aria-label="Предпросмотр открытки"></canvas><button class="forward" disabled>Скачать открытку PNG</button><div role="status"></div></div>'
+ const [to,from]=box.querySelectorAll('input'),choice=box.querySelector('select'),msg=box.querySelector('textarea'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),save=box.querySelector('button'),status=box.querySelector('[role=status]')
+ msg.value=phrases[2]
+ const train=new Image()
+ let ready=false
+ function paint(){
+ const text=msg.value.trim().replace(/\s+/g,' ')
+ save.disabled=!ready||!text
+ status.textContent=text?'Открытка создаётся на устройстве.':'Добавь текст благодарности.'
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,1080,1080)
+ ctx.fillStyle='#dff9f6';ctx.fillRect(0,0,1080,76)
+ ctx.fillStyle='#00b3a5';ctx.fill(new Path2D('M125 0H494L550 76H181Z M20 0H66V162L20 199Z M940 0H1020L980 72Z'))
+ ctx.fillStyle='#00524c';ctx.fill(new Path2D('M0 860L162 1080H0Z'))
+ ctx.font='30px R';ctx.fillText('Совет молодёжи АО «ФПК»',102,148);ctx.fillText('Горьковский филиал',102,187)
+ const g=ctx.createLinearGradient(98,0,900,0);g.addColorStop(0,'#ae0000');g.addColorStop(.42,'#e34545');g.addColorStop(1,'#750707');ctx.fillStyle=g
+ ctx.font='105px R';ctx.fillText('СПАСИБО,',96,329)
+ ctx.font='65px R';ctx.fillText((to.value.trim()||'коллега')+'!',100,416,880)
+ ctx.fillStyle='#213535'
+ let lines=[],size=53
+ for(;size>=20;size--){
+ ctx.font=size+'px Arial';lines=[];let line=''
+ for(let word of text.split(' ')){
+ if(ctx.measureText(line+' '+word).width>875&&line){lines.push(line);line=''}
+ if(line)line+=' '
+ for(const char of word){if(ctx.measureText(line+char).width>875){lines.push(line);line=''}line+=char}
+ }
+ lines.push(line)
+ if(lines.length*size*1.22<=312)break
+ }
+ lines.forEach((v,i)=>ctx.fillText(v,102,463+size*(.84+i*1.22)))
+ ctx.fillStyle='#00655c';ctx.font='43px R';ctx.textAlign='right';ctx.fillText(from.value.trim(),975,845,845);ctx.textAlign='left'
+ if(train.naturalWidth)ctx.drawImage(train,199,887,815,166)
+ }
+ const svg=document.querySelector('.hero svg').cloneNode(true)
+ svg.setAttribute('width','1000');svg.setAttribute('height','204')
+ train.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
+ Promise.all([train.decode().catch(()=>{}),document.fonts.ready]).then(()=>{ready=true;paint()})
+ to.oninput=from.oninput=paint
+ let custom=''
+ msg.oninput=()=>{custom=msg.value;choice.selectedIndex=3;paint()}
+ choice.onchange=()=>{msg.value=phrases[choice.selectedIndex]||custom;paint();if(choice.selectedIndex===3)msg.focus()}
+ save.onclick=()=>{paint();const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='spasibo.png';a.click()}
+ paint()
+}
+const ratings=Array(6).fill(0)
+try{const a=JSON.parse(localStorage.railSkills);if(Array.isArray(a)&&a.length===6&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=5))ratings.splice(0,6,...a)}catch{}
+function wheel(){
+ const skills=[
+ ['Профессиональные знания','Знания','#007c76','На учебной схеме найди пять элементов щита и объясни наставнику их назначение. Вернись к дню 9.'],
+ ['Охрана труда','Охрана труда','#b53336','Разбери с наставником одну ситуацию из дня 8 по действующей инструкции.'],
+ ['Общение с пассажирами','Общение','#c26a17','Повтори диалог из дня 12. Попробуй ответить пассажиру своими словами.'],
+ ['Работа в команде','Команда','#276899','Потренируйся передавать смену с напарником по карточке дня 17.'],
+ ['Уверенность в себе','Уверенность','#765190','Вспомни задачу, с которой уже справляешься самостоятельно. Попроси наставника помочь выбрать следующую.'],
+ ['Стрессоустойчивость','Стресс','#008e9a','Вспомни напряжённый момент смены. Обсуди с наставником, как вовремя попросить о помощи.']]
+ const box=face.querySelector('.copy')
+ box.innerHTML='<div class="self"><b>Как ты оцениваешь свои навыки?</b><p>1 — нужна поддержка, 5 — уверенно справляюсь самостоятельно.</p><div class="scales"></div><div class="report"><svg viewBox="-18 0 436 310" role="img"></svg><div role="status"></div></div><button class="forward">Сбросить оценки</button></div>'
+ const scales=box.querySelector('.scales'),svg=box.querySelector('svg'),note=box.querySelector('[role=status]')
+ const point=(d,r)=>[200+r*Math.sin(d*Math.PI/180),155-r*Math.cos(d*Math.PI/180)]
+ skills.forEach(([name,short,c],i)=>{
+ const group=document.createElement('fieldset')
+ group.innerHTML='<legend style="border-left:5px solid '+c+'">'+name+'</legend>'
+ for(let j=1;j<=5;j++){
+ const b=document.createElement('button');b.textContent=j;b.setAttribute('aria-label',name+', '+j+' из 5')
+ b.onclick=()=>{ratings[i]=j;draw()};group.append(b)}
+ scales.append(group)})
+ function draw(){
+ try{localStorage.railSkills=JSON.stringify(ratings)}catch{}
+ let html=''
+ skills.forEach(([name,short,c],i)=>{
+ const score=ratings[i],angle=i*60
+ scales.children[i].querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j+1===score)))
+ for(let j=1;j<=5;j++){
+ const a=angle-29,b=angle+29,r=j*21+9,t=r-19
+ html+='<path fill="'+(j<=score?c:'#e4eeed')+'" d="M'+point(a,t)+' L'+point(a,r)+' A'+r+' '+r+' 0 0 1 '+point(b,r)+' L'+point(b,t)+' A'+t+' '+t+' 0 0 0 '+point(a,t)+'Z"/>'}
+ const [x,y]=point(angle,i%3?165:138);
+ html+='<text x="'+x+'" y="'+(y+5)+'" fill="#004e4a" font-family="Arial" font-weight="bold" font-size="16" text-anchor="middle">'+short+' '+(score||'–')+'</text>'
+ })
+ svg.innerHTML=html;svg.setAttribute('aria-label',skills.map(([name],i)=>name+' '+(ratings[i]||'без оценки')).join(', '))
+ const count=ratings.filter(Boolean).length
+ if(count!==6){note.textContent='Оценено '+count+' из 6. Заполни все шкалы, чтобы получить рекомендации.';return}
+ const best=Math.max(...ratings),low=Math.min(...ratings)
+ note.innerHTML=best===low?'<b>Все оценки одинаковые. Выбери одно задание для практики.</b>':'<b>Выше всего ты оценил</b><p>'+skills.filter((_,i)=>ratings[i]===best).map(k=>k[0]).join(', ')+'</p><b>Что можно потренировать</b>'
+ skills.forEach(([name,,,tip],i)=>{if(ratings[i]===low)note.innerHTML+='<p><strong>'+name+'. </strong>'+tip+'</p>'})
+ }
+ box.querySelector('.forward').onclick=()=>{ratings.fill(0);draw();dlg.scrollTop=0}
+ draw()
+}
+let shiftDraft=['','','3','40','45','15']
+function planner(){
+ const box=face.querySelector('.copy')
+ box.innerHTML='<div class="plan21"><div class="when"><label>Дата явки<input type="date" min="2000-01-01" max="2099-12-31" required></label><label>Время явки<input type="time" required></label></div><label>Часовой пояс явки<select><option value="3">Москва (UTC+3)</option><option value="4">Ижевск (UTC+4)</option></select></label><b>Сколько минут понадобится?</b><div class="timing">'+['Сборы','Дорога','Запас'].map(v=>'<label>'+v+'<input type="number" inputmode="numeric" min="0" max="1440" step="1" required></label>').join('')+'</div><div class="times" aria-live="polite"></div><button class="forward" disabled>Скачать напоминания (.ics)</button><div class="help21">Открой файл в календаре телефона и подтверди импорт. Проверь время и уведомления. Будильник поставь отдельно.</div></div>'
+ const inputs=[...box.querySelectorAll('input,select')],out=box.querySelector('.times'),save=box.querySelector('button')
+ const labels=['Подъём','Выход из дома','Прибытие','Явка']
+ let moments=[]
+ function update(){
+ shiftDraft=inputs.map(el=>el.value)
+ const [date,time,zone,prep,road,extra]=shiftDraft
+ save.disabled=true
+ if(!date||!time){out.textContent='Укажи дату и время явки.';return}
+ if(inputs.some(el=>!el.validity.valid)){out.textContent='Проверь дату и длительность. Введи целые минуты от 0 до 1440.';return}
+ const start=Date.parse(date+'T'+time+'+0'+zone+':00')
+ if(!Number.isFinite(start)){out.textContent='Проверь время явки.';return}
+ moments=[+prep+ +road+ +extra,+road+ +extra,+extra,0].map(m=>start-m*60000)
+ const format=new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})
+ out.innerHTML=moments.map((t,i)=>'<div>'+labels[i]+'<b>'+format.format(t+zone*3600000)+'</b></div>').join('')
+ if(moments[0]<=Date.now())out.insertAdjacentHTML('beforeend','<p>'+(start<=Date.now()?'Время явки уже прошло.':'Время подъёма уже прошло. Напоминания будут только для предстоящих событий.')+'</p>')
+ save.disabled=start<=Date.now()
+ }
+ inputs.forEach((el,i)=>{el.value=shiftDraft[i];el.oninput=update;el.onchange=update})
+ update()
+ save.onclick=()=>{
+ update();if(save.disabled)return
+ const stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//25 Days//Rail Planner//RU','CALSCALE:GREGORIAN']
+ const now=Date.now()
+ moments.forEach((t,i)=>{if(t>now)lines.push('BEGIN:VEVENT','UID:rail-'+t+'-'+i+'@25days.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(t),'DURATION:PT1M','SUMMARY:'+labels[i]+' — подготовка к рейсу','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+labels[i],'END:VALARM','END:VEVENT')})
+ lines.push('END:VCALENDAR','')
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='yavka-'+shiftDraft[0]+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
+}
+let packed=[],extras=[]
+try{const a=JSON.parse(localStorage.railBag);if(Array.isArray(a.packed)&&Array.isArray(a.extras)){packed=a.packed;extras=a.extras}}catch{}
+function bag(){
+ const box=face.querySelector('.copy')
+ const groups=[['Документы','Паспорт','Служебное удостоверение','Необходимые удостоверения, свидетельства и медицинская книжка','Пропуск'],['Форменная одежда','Комплект форменной одежды','Сменные рубашки','Форменная обувь','Корпоративный галстук или платок','Нагрудный знак'],['Личные вещи','Средства личной гигиены','Сменная одежда','Зарядное устройство','Индивидуальные лекарства','Продукты питания'],['Рабочие принадлежности','Ручка','Блокнот','Фонарик','Вагонные ключи'],['Мои дополнения',...extras]]
+ box.innerHTML='<div class="bag"><div class="baghead"><div class="case"><div></div></div><b role="status"></b></div>Сверь список с требованиями своего подразделения.<div class="items"></div><form><input type="text" maxlength="70" required placeholder="Добавить свою вещь" aria-label="Своя вещь"><button class="forward">Добавить</button></form></div>'
+ const items=box.querySelector('.items'),form=box.querySelector('form'),field=form.querySelector('input')
+ function update(){
+ const list=[...items.querySelectorAll('input:checked')]
+ packed=list.map(x=>x.value)
+ const total=items.querySelectorAll('input').length
+ const percent=Math.round(100*list.length/total)+'%'
+ box.querySelector('.case div').style.height=percent
+ box.querySelector('[role=status]').textContent='Собрано '+list.length+' из '+total+' — '+percent
+ try{localStorage.railBag=JSON.stringify({packed,extras})}catch{}
+ }
+ groups.forEach(([title,...things],i)=>{
+ const h=document.createElement('h3');h.textContent=title;items.append(h)
+ things.forEach(text=>{
+ const row=document.createElement('div'),l=document.createElement('label'),c=document.createElement('input')
+ c.type='checkbox';c.value=text;c.checked=packed.includes(text);c.onchange=update
+ l.append(c,document.createTextNode(text));row.append(l);items.append(row)
+ if(i===4){const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Удалить '+text);del.onclick=()=>{extras=extras.filter(v=>v!==text);row.remove();update()};row.append(del)}
+ })})
+ field.oninput=()=>field.setCustomValidity('')
+ form.onsubmit=e=>{e.preventDefault();const v=field.value.trim()
+ if(!v||groups.flat().includes(v)){field.setCustomValidity('Введи новое название');field.reportValidity();return}
+ extras.push(v);bag();box.querySelector('form input').focus()}
+ update()
+}
+function route23(){
+ const box=face.querySelector('.copy')
+ const stops=[[["Нижний Новгород", 0], ["Суроватиха", 1], ["Арзамас-1", 28], ["Шатки", 7], ["Лукоянов", 2], ["Ужовка", 2], ["Красный Узел", 28], ["Саранск-1", 42], ["Пенза-1", 50], ["Колышлей", 3], ["Сердобск", 12], ["Ртищево-1", 37], ["Салтыковка", 2], ["Екатериновка", 2], ["Аткарск", 2], ["Татищево", 2], ["Саратов-1-пасс.", 37], ["Паницкая", 5], ["Карамыш", 2], ["Петров Вал", 16], ["Зензеватка", 2], ["Волгоград-1", 60], ["Суровикино", 2], ["Обливская", 2], ["Чернышков", 2], ["Морозовская", 20], ["Тацинская", 5], ["Белая Калитва", 5], ["Лихая", 35], ["Зверево", 2], ["Сулин", 9], ["Шахтная", 2], ["Новочеркасск", 2], ["Ростов-Главный", 24], ["Староминская-Тимаш.", 3], ["Каневская", 4], ["Брюховецкая", 4], ["Краснодар-1", 38], ["Ильская", 2], ["Абинская", 2], ["Крымская", 5], ["Тоннельная (С.-Кав.)", 15], ["Новороссийск", 0]], [["Новороссийск", 0], ["Тоннельная (С.-Кав.)", 10], ["Крымская", 5], ["Абинская", 2], ["Ильская", 2], ["Краснодар-1", 32], ["Брюховецкая", 2], ["Каневская", 3], ["Староминская-Тимаш.", 4], ["Ростов-Главный", 41], ["Новочеркасск", 2], ["Шахтная", 2], ["Сулин", 8], ["Зверево", 2], ["Лихая", 49], ["Белая Калитва", 7], ["Тацинская", 5], ["Морозовская", 22], ["Чернышков", 9], ["Обливская", 5], ["Суровикино", 9], ["Волгоград-1", 91], ["Зензеватка", 2], ["Петров Вал", 2], ["Карамыш", 2], ["Паницкая", 4], ["Саратов-1-пасс.", 38], ["Татищево", 2], ["Аткарск", 2], ["Салтыковка", 2], ["Ртищево-1", 40], ["Сердобск", 12], ["Колышлей", 3], ["Пенза-1", 38], ["Саранск-1", 35], ["Красный Узел", 36], ["Ужовка", 5], ["Лукоянов", 4], ["Шатки", 3], ["Арзамас-1", 28], ["Суроватиха", 1], ["Нижний Новгород", 0]]]
+ box.innerHTML='<div class="rail23"><label>Выбери направление<select><option>339Г · В Новороссийск</option><option>340С · В Нижний Новгород</option></select></label><div class="example23">Демонстрационный вариант. Сверь стоянки с расписанием на дату рейса.</div><label><input type="checkbox" checked> Стоянки от 15 минут</label><p>Нажми на станцию с самой долгой стоянкой.</p><div role="status"></div><div class="line23"></div><p>По служебным документам уточни, где пополняют запас воды и выгружают мусор. Проверь, как меняется местное время на участке через Саратовскую область.</p><a target="_blank" rel="noopener">Расписание на БилетыПлюс</a></div>'
+ const sel=box.querySelector('select'),filter=box.querySelector('input'),line=box.querySelector('.line23'),feedback=box.querySelector('[role=status]')
+ function render(){
+ const idx=sel.selectedIndex,rows=stops[idx],max=Math.max(...rows.map(x=>x[1]))
+ box.querySelector('a').href='https://poezda.biletyplus.ru/poezd-'+(idx?'340-s':'339-g')
+ line.replaceChildren();feedback.textContent=''
+ rows.forEach(([name,min],i)=>{
+ if(min&&min<15&&filter.checked)return
+ const b=document.createElement(min?'button':'div')
+ b.innerHTML='<span>'+name+'</span><strong>'+(min?min+' мин':i?'Финиш':'Старт')+'</strong>'
+ if(min)b.onclick=()=>{
+ line.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-pressed'))
+ b.setAttribute('aria-pressed','true')
+ feedback.textContent=name+' · '+min+' мин. '+(min===max?'Верно! Это самая долгая стоянка в этом примере.':'Есть стоянка дольше. Попробуй ещё раз.')
+ feedback.scrollIntoView({block:'nearest'})
+ }
+ line.append(b)
+ })
+ }
+ sel.onchange=filter.onchange=render;render()
+}
+const exam=[
+[1,'Как начать знакомство с наставником?',['Уточнить, как и когда задавать вопросы','Подождать до первой ошибки','Попросить коллег отвечать вместо него'],0,'Договоритесь об удобном способе связи заранее.'],
+[2,'Где проверить маршрут служебного прохода?',['На картинке из календаря','На действующей схеме предприятия','На карте для пассажиров'],1,'Учебный рисунок может отличаться от реальной территории.'],
+[4,'Пассажир спрашивает о стоянке, а ты сомневаешься. Что ответить?',['«Обычно минут десять»','«Спросите у соседей»','«Уточню по расписанию и вернусь к вам»'],2,'Проверь данные конкретного рейса и вернись с ответом.'],
+[6,'Как найти оборудование в незнакомой модели вагона?',['По схеме этой модели вместе с наставником','По памяти о прошлом рейсе','Только по номеру места'],0,'У разных моделей расположение оборудования может отличаться.'],
+[7,'Как проверить, что входит в аптечку?',['По рисунку из задания','По действующему перечню комплектации','По содержимому домашней аптечки'],1,'Иллюстрация показывает лишь примеры предметов.'],
+[8,'Как переходить путь в установленном месте, убедившись, что подвижной состав не приближается?',['По диагонали','Наступая на рельс','Под прямым углом, не наступая на рельсы'],2,'Сверь правила перехода с действующей инструкцией по охране труда.'],
+[9,'Какое обозначение относится к контролю нагрева букс?',['СКНБ','СКУДОПП','СКБиСПП'],0,'СКНБ — система контроля нагрева букс.'],
+[10,'Что мешает безопасному выходу из вагона?',['Чемодан в багажной нише','Коробки в проходе тамбура','Сумка под полкой'],1,'Проход к выходу должен оставаться свободным.'],
+[11,'Пассажир снова спрашивает дорогу. Как ответить?',['«Я же вам объяснял»','«Туда же, куда я показывал»','«Давайте я ещё раз покажу направление»'],2,'Повторное объяснение без упрёка помогает человеку сориентироваться.'],
+[12,'В купе жарко. Пассажир просит пригласить начальника поезда. Что сказать?',['«Другим комфортно»','«Передам вашу просьбу и проверю температуру»','«Через пять минут станет прохладно»'],1,'Ответь на обе просьбы и не обещай неподтверждённый срок.'],
+[14,'Чем завершается замена комплекта белья в задании дня 14?',['Составлением акта о замене комплекта','Осмотром простыни','Извинением перед пассажиром'],0,'После информирования начальника поезда составь акт.'],
+[16,'Кто из специалистов бригады проверит неисправную розетку после сообщения о неисправности?',['Наставник','Напарник','Поездной электромеханик'],2,'Техническую диагностику выполняет ПЭМ.'],
+[17,'Как сообщить напарнику о недостаче?',['Назвать предполагаемого виновника','Указать предметы, количество и принятые меры','Сказать, что чего-то не хватает'],1,'Передавай проверенные сведения об имуществе вагона.'],
+[21,'Явка в 07:30. Дорога занимает 40 минут, запас — 15 минут. Когда выйти?',['В 06:35','В 06:50','В 07:15'],0,'Вычти из времени явки 55 минут.'],
+[23,'Где в учебном примере у 339Г и 340С самые долгие стоянки?',['Пенза-1','Краснодар-1','Волгоград-1'],2,'В примере это 60 и 91 минута. На дату поездки проверь расписание.']]
+let answers=[],record24=null
+try{const a=JSON.parse(localStorage.railFinal);if(Array.isArray(a)&&a.length<=15&&a.every(k=>[0,1,2].includes(k)))answers=a;const r=JSON.parse(localStorage.railLast);if(r&&Number.isInteger(r.score)&&r.score>=0&&r.score<=15)record24=r}catch{}
+const badge=n=>n>=13?'Уверенный проводник':n>=10?'На верном пути':n>=7?'Набираю скорость':'Всё впереди'
+function markFinal(n){done.add(n);try{localStorage.rail25=JSON.stringify([...done])}catch{}refresh();syncButton()}
+function finalQuiz(){
+ const area=face.querySelector('.copy')
+ const save=()=>{try{localStorage.railFinal=JSON.stringify(answers)}catch{}}
+ function render(){
+ dlg.scrollTop=0
+ const i=answers.length
+ if(i===15){
+ const errors=exam.filter((q,j)=>answers[j]!==q[3]),score=15-errors.length
+ area.innerHTML='<div class="qnum">'+score+' из 15</div><h3>'+badge(score)+'</h3><button class="forward">К сертификату</button><b>'+(score===15?'Все ответы верны!':'Разбор ошибок')+'</b>'
+ area.querySelector('button').onclick=()=>{markFinal(23);show(24);flip.click()}
+ exam.forEach(([d,q,opts,k,why],j)=>{
+ if(answers[j]===k)return
+ const part=document.createElement('div');part.className='error24'
+ part.innerHTML='<strong>'+q+'</strong><p>Твой ответ — '+opts[answers[j]]+'</p><b>Верный ответ — '+opts[k]+'</b><p>'+why+'</p><button>День '+d+'. '+cards[d-1][0]+'</button>'
+ part.lastChild.onclick=()=>{const y=dlg.scrollTop;show(d-1);const ret=document.createElement('button');ret.className='return24';ret.textContent='Вернуться к результату';ret.onclick=()=>{show(23);flip.click();dlg.scrollTop=y};dlg.prepend(ret)}
+ area.append(part)})
+ const restart=document.createElement('button');restart.className='forward';restart.textContent='Пройти заново';restart.onclick=()=>{answers=[];save();render()};area.append(restart);return}
+ const [d,q,opts]=exam[i]
+ area.innerHTML='<div class="qnum">Вопрос '+(i+1)+' из 15</div><h3>'+q+'</h3><div class="choices"></div><button class="forward" disabled>'+(i===14?'Узнать результат':'Дальше')+'</button>'
+ const next=area.lastChild,group=area.querySelector('.choices')
+ let choice
+ opts.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed','false');b.onclick=()=>{choice=j;[...group.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(j===k)));next.disabled=false};group.append(b)})
+ next.onclick=()=>{answers.push(choice);save()
+ if(answers.length===15){record24={score:exam.filter((q,j)=>answers[j]===q[3]).length};try{localStorage.railLast=JSON.stringify(record24)}catch{}markFinal(23)}
+ render()}
+ }
+ render()
+}
+function certificate(){
+ const area=face.querySelector('.copy'),missing=Array.from({length:24},(_,j)=>j).filter(j=>!done.has(j)||(j===23&&!record24)),ok=!missing.length
+ area.innerHTML='<div class="greet"><div class="qnum">'+(ok?'Поздравляем! Все задания позади.':'Предпросмотр. Осталось завершить дни '+missing.map(i=>i+1).join(', ')+'.')+'</div><label>Имя и фамилия<input maxlength="80" placeholder="Например, Анна Смирнова"></label><canvas width="1600" height="1120" style="width:100%" aria-label="Сертификат"></canvas><button class="forward" disabled>'+(ok?'Скачать сертификат':'Скачать образец')+' (PNG)</button><div class="help21">Имя остаётся на устройстве. Сертификат подтверждает участие в проекте и не даёт допуска к работе.</div></div>'
+ const input=area.querySelector('input'),cv=area.querySelector('canvas'),c=cv.getContext('2d'),save=area.querySelector('button'),train=new Image()
+ let ready=false
+ function paint(){
+ const name=input.value.trim().replace(/\s+/g,' ')
+ save.disabled=!ready||(ok&&!name)
+ c.fillStyle='white';c.fillRect(0,0,1600,1120)
+ c.fillStyle='#def9f5';c.fillRect(0,0,1600,92)
+ c.fillStyle='#00b3a5';c.fill(new Path2D('M150 0H620L694 92H224Z M1330 0H1440L1385 87Z'))
+ c.fillStyle='#00524c';c.fill(new Path2D('M0 820L223 1120H0Z M1450 0H1600V202Z'))
+ c.textAlign='center'
+ const label=(v,y,size,color='#00524c',font='R')=>{c.font=size+'px '+font;c.fillStyle=color;c.fillText(v,800,y,1370)}
+ label('СОВЕТ МОЛОДЁЖИ АО «ФПК»   /   ГОРЬКОВСКИЙ ФИЛИАЛ',182,37)
+ label('СЕРТИФИКАТ',344,136,'#ae0410')
+ label('о прохождении адвент-календаря проводника',418,45,'#263637','Arial')
+ label('«25 дней до рейса»',506,70)
+ let size=88;const who=name||(ok?'Имя и фамилия':'Анна Смирнова')
+ while(size>30){c.font=size+'px R';if(c.measureText(who).width<=1360)break;size-=2}
+ label(who,665,size,'#263637')
+ c.fillStyle='#00b3a5';c.fillRect(193,694,1214,4)
+ const n=record24?.score??14
+ label('Итоговая викторина   /   '+n+' из 15   /   «'+badge(n)+'»',784,43)
+ label(new Date().toLocaleDateString('ru-RU'),862,33,'#465557','Arial')
+ if(train.naturalWidth)c.drawImage(train,325,900,950,194)
+ if(!ok){c.save();c.translate(800,555);c.rotate(-.30);c.fillStyle='#ad001334';c.font='208px R';c.fillText('ОБРАЗЕЦ',0,72);c.restore()}
+ }
+ const svg=document.querySelector('.hero svg').cloneNode(true);svg.setAttribute('width','1000');svg.setAttribute('height','204')
+ train.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
+ Promise.all([train.decode().catch(()=>{}),document.fonts.ready]).then(()=>{ready=true;paint()})
+ input.oninput=paint
+ save.onclick=()=>{paint();const a=document.createElement('a');a.download=ok?'certificate.png':'sample.png';a.href=cv.toDataURL();a.click();if(ok)markFinal(24)}
+ paint()
+}
+function show(i,back=false){if(!dlg.open||i>=23||i!==day)dlg.querySelector(".return24")?.remove();face.classList.toggle("end24",i>=23);face.classList.toggle("r23",i===22);face.classList.toggle("yavka",i===20);endBreath();face.classList.toggle("minute",i===17);face.classList.toggle("shift",i===16);face.classList.toggle("team16",i===15);face.classList.toggle('day15',i===14);face.classList.toggle("linen14",i===13);releaseVoice();face.classList.remove("testing");face.classList.toggle("eighth",i===7);day=i;maps.hidden=i!==1&&i!==5;face.classList.toggle('six',i===5);plans.innerHTML=i===5?coachPlans:depotPlans;[...maps.children].forEach((btn,k)=>btn.textContent=(i===5?['Купейный','Плацкартный']:['План здания','План территории'])[k]);switchMap(-1);face.classList.toggle('long',i===1);let [t,q,a]=cards[i];face.innerHTML='<div class=stripe></div><div class=tag>'+(back?'Подсказка':["Моя бригада","Знай свой вагон","Сервис и пассажиры","Поддержка в смене","Сборы в рейс"][Math.floor(i/5)])+'</div><div class=num>'+String(i+1).padStart(2,'0')+'</div><h2>'+t+'</h2><div class=copy>'+(back?a:q)+'</div>'+document.querySelector('.hero svg').outerHTML+'<div class=sign>Совет молодёжи АО «ФПК»<br>Горьковский филиал</div><em>❯<i>❯</i></em>';flip.textContent=back?'К заданию':'Подсказка';flip.onclick=()=>show(i,!back);if((i===7||i===8||i===9||i===10||i===11||i===12||i===13||i===15||i===16||i===17||i===18||i===19||i===20||i===21||i>=22)&&!back){const tip=document.createElement('button');tip.textContent='Подсказка';tip.style='position:absolute;bottom:2%;left:45%;background:white;color:#00524c;font:3.6cqw R;padding:3%';face.querySelector('.sign').replaceWith(tip);tip.onclick=()=>show(i,true);flip.textContent=i===24?'Сертификат':i===23?(answers.length===15?'Итоги':'Викторина'):i===22?'Маршрут':i===21?'Чек-лист':i===20?'Рассчитать':i===19?'Навыки':i===18?'Открытка':i===17?'Начать':i===16?'Чек-лист':i===12?'Слушать':i>=8?'Начать игру':'Начать тест';flip.onclick=()=>{tip.remove();face.classList.add('testing');flip.textContent='К заданию';flip.onclick=()=>show(i);i===24?certificate():i===23?finalQuiz():i===22?route23():i===21?bag():i===20?planner():i===19?wheel():i===18?thanks():i===17?breathe():i===16?shiftGame():i===15?teamGame():i===13?linenGame():i===12?voiceDay():i===11?conflict():i===10?conversations():i===9?hunt():runSafety()}}syncButton();if(i===14&&!back)drawHearts();if(!dlg.open)dlg.showModal()}
+function syncButton(){
+ const marked=done.has(day);check.disabled=(day===14&&hearts!==7&&!marked)||(day===23&&!record24)||(day===24&&(!record24||Array.from({length:24},(_,j)=>j).some(j=>!done.has(j))))
+ check.setAttribute('aria-pressed',String(marked))
+ check.textContent=marked?'Отменить отметку':'Задание выполнено'
+}
+check.onclick=()=>{const mark=!done.has(day);mark?done.add(day):done.delete(day);try{localStorage.rail25=JSON.stringify([...done])}catch{}refresh();syncButton();if(mark){dlg.close();nav.children[day].focus({preventScroll:true})}}
+;[...nav.children].forEach((b,i)=>b.innerHTML='<strong>'+String(i+1).padStart(2,'0')+'</strong><span>'+cards[i][0]+'</span>');refresh()
+</script></html>
+<!--Copyright (c) 2011-2012, Jovanny Lemonad (jovanny.ru), with Reserved Font Name "Russo"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
